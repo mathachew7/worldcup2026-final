@@ -1,0 +1,76 @@
+/* Design tokens.
+   Series colors come from the validated dataviz palette: Spain #e66767 /
+   Argentina #3987e5 on the dark surface #1a1a19 -- worst-pair CVD separation
+   ΔE 19.2 (protan), well clear of the 8 target. Hues map to team identity,
+   never to rank. This page deliberately commits to a single dark look. */
+
+:root {
+  color-scheme: dark;
+
+  --plane: #0d0d0d;
+  --surface-1: #1a1a19;
+  --surface-2: #211f1e;
+  --surface-3: #2a2826;
+
+  --text-primary: #ffffff;
+  --text-secondary: #c3c2b7;
+  --text-muted: #898781;
+
+  --gridline: #2c2c2a;
+  --baseline: #383835;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  --spain: #e66767;
+  --argentina: #3987e5;
+  --neutral: #6f6d68;
+
+  /* Status colors -- reserved, never reused as a series hue. */
+  --good: #0ca30c;
+  --warning: #fab219;
+
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 14px;
+  --maxw: 1120px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+html, body, #root { min-height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--plane);
+  color: var(--text-primary);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+p { margin: 0; }
+
+/* Every animation on the page is gated on this. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::selection { background: var(--spain); color: #fff; }
+
+:focus-visible {
+  outline: 2px solid var(--argentina);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
